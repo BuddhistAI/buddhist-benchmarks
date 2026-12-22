@@ -2,6 +2,7 @@
 
 ## Drafts bo-* 0.2.0 (2026-12-22)
 
+- `harness/draft_test.py` runs a small test of the drafts with a cost limit. The workflow `translation-draft-test.yml` runs it when a person adds the label `run-translation-test` to a pull request.
 - Published English translations are now the reference for the meaning units (149 units). Each item links its translation.
 - Items 001, 003, 004, 005, 007 and 011 use new passages, and item 016 uses Toh 1095, because we found no usable English translation from the Tibetan for the old ones.
 
