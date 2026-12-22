@@ -6,6 +6,8 @@ Skills for this task are named `translation-<source>-to-<target>` in [buddhist-s
 
 **Status:** planned. The scorer and a format example exist. The first real data set, Tibetan colophons into French (`data/bo-fr/v1/`), is being collected. Nothing goes on a leaderboard until it has real items.
 
+**Tibetan into 17 languages (draft):** 17 passages on the main Buddhist topics, with the same meaning units for every language. See [shared/bo/](shared/bo/README.md). A Tibetan reader must check them before they become `v1`.
+
 ## Why not BLEU or chrF
 
 Reference-overlap metrics measure how close a translation is to one reference text. From Tibetan, that rewards literal translations: verb-final order, repeated clauses and concrete images copied into the target. The method used here comes from Drupchen, [Two strategies for improving machine translation from Tibetan](https://buddhistai.github.io/knowledge-base/papers/two-strategies-for-machine-translation-from-tibetan/) (§9) and [Subtracting the Typological Baseline](https://buddhistai.github.io/knowledge-base/papers/subtracting-the-typological-baseline/) (§9, §11.3), CC BY 4.0. A translation is scored on whether it carries the source's **meaning units**, not on its form.
