@@ -33,7 +33,7 @@ Best score on each task's headline metric (0 to 1, higher is better); the skill 
 
 Details:
 
-- **Table-of-contents extraction, Tibetan:** 0.962 structure_f1 by TOC extraction (sa-bcad method) on Claude Sonnet 5.5; best value 0.824 on Claude Haiku 5.5 (benchmark toc-extraction/bo 2.0.0, last tested 2026-11-13).
+- **Table-of-contents extraction, Tibetan:** 0.962 structure_f1 by TOC extraction (sa-bcad method) on Claude Sonnet 5.5; most efficient 0.824 on Claude Haiku 5.5 (benchmark toc-extraction/bo 2.0.0, last tested 2026-11-13).
 
 ## Buddhist knowledge (BuddhistBench)
 
