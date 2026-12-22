@@ -67,13 +67,14 @@ def load(path):
         return [json.loads(l) for l in f if l.strip()]
 
 
-def judge_item(client, model, item, text):
+def judge_item(client, model, item, text, **options):
     """Judge one translation. Returns the API response and the parsed labels."""
     ids = [u["id"] for u in item["target"]["units"]]
     r = client.messages.create(
         model=model, max_tokens=16000, system=SYSTEM,
         messages=[{"role": "user", "content": prompt(item, text)}],
         output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema(ids)}},
+        **options,
     )
     if r.stop_reason != "end_turn":
         sys.exit(f"{item['id']}: the judge stopped with {r.stop_reason} ({r.stop_details}); stop and report it")

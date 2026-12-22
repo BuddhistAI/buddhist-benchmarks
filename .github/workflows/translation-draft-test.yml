@@ -2,7 +2,7 @@ name: translation draft test
 
 # Runs tasks/translation/harness/draft_test.py on three draft sets. It costs money, so it starts only
 # when a person adds the label `run-translation-test` to a pull request from this repository.
-# Needs the repository secret ANTHROPIC_API_KEY. The script stops before it can pass --max-cost.
+# Needs the secret OPENROUTER_API_KEY (used first) or ANTHROPIC_API_KEY. The script stops before it can pass --max-cost.
 on:
   pull_request:
     types: [labeled]
@@ -27,9 +27,10 @@ jobs:
       - run: pip install anthropic==2.24.0
       - name: Translate and judge
         env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          if [ -z "$ANTHROPIC_API_KEY" ]; then echo "::error::The repository secret ANTHROPIC_API_KEY is missing"; exit 1; fi
+          if [ -z "$OPENROUTER_API_KEY$ANTHROPIC_API_KEY" ]; then echo "::error::Add the secret OPENROUTER_API_KEY or ANTHROPIC_API_KEY"; exit 1; fi
           python3 tasks/translation/harness/draft_test.py --languages bo-zh bo-ne bo-mn --model claude-opus-5-6 --max-cost 8 --out out
       - uses: actions/upload-artifact@v4
         if: always()

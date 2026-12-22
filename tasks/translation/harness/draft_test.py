@@ -4,21 +4,35 @@
 python3 harness/draft_test.py --languages bo-zh bo-ne bo-mn --model claude-opus-5-6 \
     --max-cost 8 --out out/
 
-This costs money and needs an API key (ANTHROPIC_API_KEY). Every finished call is written at once.
+This costs money and needs an API key: OPENROUTER_API_KEY (used first if both are set) or
+ANTHROPIC_API_KEY. Every finished call is written at once.
 Before each call the script adds the highest possible price of that call to the money already spent.
 If the sum is above --max-cost, it stops, so the limit holds. --dry-run makes no call.
 Results of drafts are for checking the drafts only. They never go on a leaderboard.
 """
-import argparse, json, subprocess, sys
+import argparse, json, os, subprocess, sys
 from pathlib import Path
 
 TASK = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(TASK / "scorer"))
 import judge  # noqa: E402
 
-# USD per million tokens (input, output), Anthropic list prices read on 2026-12-22.
+# USD per million tokens (input, output), list prices read on 2026-12-22. OpenRouter lists the same.
 PRICES = {"claude-opus-5-6": (4.0, 20.0), "claude-opus-5-5": (4.0, 20.0)}
 MAX_OUT = 16000
+# Through OpenRouter: the same model from Anthropic only, so every call has the same provider.
+OPENROUTER_IDS = {"claude-opus-5-6": "anthropic/claude-opus-5.6", "claude-opus-5-5": "anthropic/claude-opus-5.5"}
+OPENROUTER_OPTIONS = {"extra_body": {"provider": {"only": ["anthropic"], "allow_fallbacks": False}}}
+
+
+def connect():
+    """Returns the client, a function from our model id to the service's id, and extra request options."""
+    import anthropic
+    key = os.environ.get("OPENROUTER_API_KEY")
+    if key:
+        client = anthropic.Anthropic(api_key=None, auth_token=key, base_url="https://openrouter.ai/api")
+        return client, OPENROUTER_IDS.__getitem__, OPENROUTER_OPTIONS
+    return anthropic.Anthropic(), str, {}
 
 
 class Budget:
@@ -57,8 +71,7 @@ def main():
         sys.exit(f"No draft set for: {', '.join(unknown)}")
     budget, client = Budget(a.max_cost), None
     if not a.dry_run:
-        import anthropic
-        client = anthropic.Anthropic()
+        client, service_id, options = connect()
     out = Path(a.out)
     for lang in a.languages:
         folder = out / lang
@@ -76,9 +89,9 @@ def main():
                 if a.dry_run:
                     print(lang, item["id"], nbytes(system, source))
                     continue
-                r = client.messages.create(model=a.model, max_tokens=MAX_OUT, system=system,
+                r = client.messages.create(model=service_id(a.model), max_tokens=MAX_OUT, system=system,
                                            messages=[{"role": "user", "content": source}],
-                                           output_config={"effort": "medium"})
+                                           output_config={"effort": "medium"}, **options)
                 cost = budget.add(a.model, r.usage)
                 calls.write(json.dumps({"id": item["id"], "step": "translate", "model": a.model, "stop_reason": r.stop_reason,
                                         "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "usd": cost}) + "\n")
@@ -89,7 +102,7 @@ def main():
                 preds.write(json.dumps({"id": item["id"], "output": text}, ensure_ascii=False) + "\n")
                 preds.flush()
                 budget.check(judge.DEFAULT_MODEL, nbytes(judge.SYSTEM, judge.prompt(item, text)), MAX_OUT)
-                r, labels = judge.judge_item(client, judge.DEFAULT_MODEL, item, text)
+                r, labels = judge.judge_item(client, service_id(judge.DEFAULT_MODEL), item, text, **options)
                 cost = budget.add(judge.DEFAULT_MODEL, r.usage)
                 calls.write(json.dumps({"id": item["id"], "step": "judge", "model": judge.DEFAULT_MODEL, "stop_reason": r.stop_reason,
                                         "input_tokens": r.usage.input_tokens, "output_tokens": r.usage.output_tokens, "usd": cost}) + "\n")
