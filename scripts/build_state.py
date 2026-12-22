@@ -132,7 +132,7 @@ def build(bench_path):
                 line = (f'- **{title}, {name(l)}:** {bl.headline(p):.3f} {p["headline"]} by '
                         f'{bl.display(boards_meta(boards, tid, l), p["variant"])} on {models[p["model"]]["name"]}')
                 if v and v is not p:
-                    line += f'; best value {bl.headline(v):.3f} on {models[v["model"]]["name"]}'
+                    line += f'; most efficient {bl.headline(v):.3f} on {models[v["model"]]["name"]}'
                 line += f' (benchmark {tid}/{l} {s["data_version"]}, last tested {s["last_tested"]}).'
                 w(line)
         w('')

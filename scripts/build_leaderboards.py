@@ -27,7 +27,7 @@ REQUIRED = ['schema', 'task', 'language', 'data_version', 'scorer_version', 'ski
             'skill_ref', 'model', 'repeats', 'headline', 'scores', 'usage', 'date', 'by']
 PAGE_CHARS = 1500     # one "page" for cost display: 1,500 characters of input text (about a page of a printed Tibetan book)
 FONTS = 'https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Noto+Serif+Tibetan:wght@400&amp;display=swap'  # BuddhistAI design system
-VALUE_COST_SHARE = 0.2  # "best value" = best score among options costing at most this share of the top performance's cost
+VALUE_COST_SHARE = 0.2  # "most efficient" = best score among options costing at most this share of the best performance's cost
 
 
 def load_json(p):
@@ -190,7 +190,7 @@ def add_cost(r, models, bench):
 
 
 def pick_rows(cands):
-    """Top performance: top score. Best value: top score among options costing at most VALUE_COST_SHARE of that."""
+    """Best performance: top score. Most efficient: top score among options costing at most VALUE_COST_SHARE of that."""
     if not cands:
         return {}
     best = max(cands, key=lambda r: (headline(r), -r['_cost']['per_pass']))
@@ -293,9 +293,9 @@ def leaderboard_md(board, models, summary):
                   (f" {bi['purpose']}" if bi['purpose'] else '') + (f" Note: {bi['note']}." if bi.get('note') else ''), '']
         vrows = [r for r in rows if r['data_version'] == v]
         if v == summary['data_version'] and summary['picks']:
-            lines += [pick_md('Top performance', summary['picks']['overall'], meta, models)]
+            lines += [pick_md('Best performance', summary['picks']['overall'], meta, models)]
             if summary['picks'].get('value'):
-                lines += [pick_md('Best value', summary['picks']['value'], meta, models, summary['picks']['overall'])]
+                lines += [pick_md('Most efficient', summary['picks']['value'], meta, models, summary['picks']['overall'])]
             lines += ['', price_note(vrows, models), '']
         for m in sorted({r['model'] for r in vrows}, key=lambda m: models[m]['tier']):
             mrows = sorted([r for r in vrows if r['model'] == m], key=headline, reverse=True)
@@ -327,7 +327,7 @@ def leaderboard_md(board, models, summary):
 def pick_md(label, r, meta, models, vs=None):
     extra = ''
     if vs is not None and r['_cost']['per_pass']:
-        extra = f", {vs['_cost']['per_pass'] / r['_cost']['per_pass']:.0f}× cheaper than top performance"
+        extra = f", {vs['_cost']['per_pass'] / r['_cost']['per_pass']:.0f}× cheaper than Best performance"
     return (f"- **{label}:** {display(meta, r['variant'])} {r['skill_version']} on {models[r['model']]['name']}: "
             f"{headline(r):.3f}, {fmt_page_cost(r)} per 100 pages{extra}.")
 
@@ -342,11 +342,11 @@ def price_note(rows, models):
     return (f"Cost is the API bill to run the skill on 100 pages of text (a page = {PAGE_CHARS:,} characters of input), at list prices "
             f"from {', '.join(srcs)} as of {', '.join(dates)}: {prices}. No prompt caching or batch discount. " +
             ("≈ marks estimates: these runs did not log tokens, so tokens were counted from the exact prompts and stored outputs. " if est else '') +
-            f"Best value is the top score among options costing at most {VALUE_COST_SHARE:.0%} of the top performance.")
+            f"Most efficient is the top score among options costing at most {VALUE_COST_SHARE:.0%} of the best performance.")
 
 
 def readme_table(boards, models, summaries):
-    lines = [README_START, '', '| Task | Benchmark | Best skill | Score | Best value |', '| --- | --- | --- | --- | --- |']
+    lines = [README_START, '', '| Task | Benchmark | Best skill | Score | Most efficient |', '| --- | --- | --- | --- | --- |']
     for b, s in zip(boards, summaries):
         c, bi = s['champion'], s['benchmarks'][s['data_version']]
         champ = (f"[{display(b['meta'], c['variant'])}]({b['meta']['promoted']['skill']}) {c['skill_version']}" if b['meta'].get('promoted', {}).get('skill')
@@ -355,7 +355,7 @@ def readme_table(boards, models, summaries):
         lines.append(f"| [{b['task']['title']}, {lang_name(b['lang'])}](./tasks/{b['task']['id']}/results/{b['lang']}/LEADERBOARD.md) | "
                      f"[{bi['name']}]({bi['url']}) | {champ} | {score} | {value_cell(b, s, models)} |")
     lines += ['', "Best skill: the top shippable skill, the one people install. Score: its best result on the task's headline metric. "
-              f"Best value: the top score among options costing at most {VALUE_COST_SHARE:.0%} as much as the top performance, with its cost per 100 pages (≈ = estimated). Each leaderboard compares every skill and model. "
+              f"Most efficient: the top score among options costing at most {VALUE_COST_SHARE:.0%} as much as the best performance, with its cost per 100 pages (≈ = estimated). Each leaderboard compares every skill and model. "
               'Generated by `scripts/build_leaderboards.py`; site: https://buddhistai.github.io/buddhist-benchmarks/', '', README_END]
     return '\n'.join(lines)
 
@@ -456,7 +456,7 @@ def picks_html(board, models, summary, compact=False):
         return ''
     meta = board['meta']
     out = []
-    for label, cls, r in (('Top performance', 'overall', pk['overall']), ('Best value', 'value', pk.get('value'))):
+    for label, cls, r in (('Best performance', 'overall', pk['overall']), ('Most efficient', 'value', pk.get('value'))):
         if not r:
             continue
         link = meta['skills'].get(r['variant'], {}).get('skill_md')
@@ -538,7 +538,7 @@ def site_index(index, boards, models, summaries, bench, external=()):
 </ul>
 </section>
 <section class="lb-grid">{"".join(cards)}</section>
-<p class="muted small">Scores are each task's headline metric, higher is better. <b>Top performance</b> is the top skill and model, whatever the price; <b>best value</b> is the top score among options costing at most {VALUE_COST_SHARE:.0%} as much. Cost is the API bill for 100 pages of text ({PAGE_CHARS:,} characters a page) at the models' list prices; ≈ marks estimates from runs that did not log tokens. "Mean" averages the models tested. Grey rows are reference runs: shown for comparison, not ranked, because they can't ship as the task's skill.</p>
+<p class="muted small">Scores are each task's headline metric, higher is better. <b>Best performance</b> is the top skill and model, whatever the price; <b>Most efficient</b> is the top score among options costing at most {VALUE_COST_SHARE:.0%} as much. Cost is the API bill for 100 pages of text ({PAGE_CHARS:,} characters a page) at the models' list prices; ≈ marks estimates from runs that did not log tokens. "Mean" averages the models tested. Grey rows are reference runs: shown for comparison, not ranked, because they can't ship as the task's skill.</p>
 
 <section>
 <h2>Coming next</h2>
