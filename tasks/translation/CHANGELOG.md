@@ -1,5 +1,10 @@
 # Changelog: translation
 
+## Drafts bo-* 0.2.0 (2026-12-22)
+
+- Published English translations are now the reference for the meaning units (149 units). Each item links its translation.
+- Items 001, 003, 004, 005, 007 and 011 use new passages, and item 016 uses Toh 1095, because we found no usable English translation from the Tibetan for the old ones.
+
 ## Drafts bo-* 0.1.0 (2026-12-22)
 
 - 17 draft data sets, Tibetan into 17 languages, built from the same 17 passages (`shared/bo/`), in `drafts/`. The AI-drafted meaning units wait for a Tibetan reader. The scorer has not changed.

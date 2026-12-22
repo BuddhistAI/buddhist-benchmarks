@@ -23,15 +23,15 @@ configs:
 
 **This draft is not checked by a person yet. Do not use it for a leaderboard.**
 
-**Version:** 0.1.0
+**Version:** 0.2.0
 
 **Purpose:** a first small test of translation from classical Tibetan into Thai, on the main Buddhist topics.
 
-**Items:** 17 short passages, with 152 meaning units. The same passages and units are used for all languages.
+**Items:** 17 short passages, with 149 meaning units. The same passages and units are used for all languages.
 
 **Source and license:** Derge Kangyur and Tengyur, e-texts by Esukhia, Public Domain. The exact revision and folio are in each item. Units: MIT.
 
-**References made by:** meaning units drafted by an AI (Claude) from the Tibetan. No Tibetan reader has checked them yet (`checked_by` is empty).
+**References made by:** meaning units drafted by an AI (Claude) from the Tibetan, then compared by the AI with a published English translation of each passage (`english_reference` in each item). No person has checked them yet (`checked_by` is empty). The English texts are linked, not copied, and keep their own licenses.
 
 ## Published translations to compare with
 
@@ -41,15 +41,15 @@ These are for human reviewers. The scorer does not use them, and no translation 
 | --- | --- | --- |
 | bo-shared-001 | The four noble truths | [sn56.11 (translated from Pali)](https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/th/pli/sutta/sn/sn56/sn56.11.html) (parallel) |
 | bo-shared-002 | Dependent arising | none found yet |
-| bo-shared-003 | Impermanence and karma | none found yet |
-| bo-shared-004 | Loving-kindness | [an11.15 (translated from Pali)](https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/th/pli/sutta/an/an11/an11.15.html) (parallel) |
+| bo-shared-003 | Karma | none found yet |
+| bo-shared-004 | Not harming living beings | none found yet |
 | bo-shared-005 | Ethics for lay people | none found yet |
 | bo-shared-006 | The teaching in brief | none found yet |
 | bo-shared-007 | Mind comes first | none found yet |
 | bo-shared-008 | Emptiness | none found yet |
 | bo-shared-009 | Impermanence | none found yet |
 | bo-shared-010 | Bodhicitta | [Bodhicaryavatara, Chatsumarn Kabilsingh 2000](https://www.car.chula.ac.th/display7.php?bib=1610391) (same work) |
-| bo-shared-011 | Exchanging oneself and others | [Bodhicaryavatara, Chatsumarn Kabilsingh 2000](https://www.car.chula.ac.th/display7.php?bib=1610391) (same work) |
+| bo-shared-011 | Helping others | [Bodhicaryavatara, Chatsumarn Kabilsingh 2000](https://www.car.chula.ac.th/display7.php?bib=1610391) (same work) |
 | bo-shared-012 | Stages of the path | none found yet |
 | bo-shared-013 | Buddha-nature | none found yet |
 | bo-shared-014 | The six perfections | none found yet |

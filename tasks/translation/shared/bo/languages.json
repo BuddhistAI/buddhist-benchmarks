@@ -63,18 +63,6 @@
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/si/pli/sutta/sn/sn56/sn56.11.html"
     },
     {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/si/pli/sutta/an/an11/an11.15.html"
-    },
-    {
-     "item": "bo-shared-005",
-     "kind": "parallel",
-     "translation": "snp2.4 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/si/pli/sutta/kn/snp/snp2.4.html"
-    },
-    {
      "item": "bo-shared-008",
      "kind": "same work",
      "translation": "Heart and Diamond Sutras, Ven. Tenzin Lekdron",
@@ -98,18 +86,6 @@
      "kind": "parallel",
      "translation": "sn56.11 (translated from Pali)",
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/my/pli/sutta/sn/sn56/sn56.11.html"
-    },
-    {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/my/pli/sutta/an/an11/an11.15.html"
-    },
-    {
-     "item": "bo-shared-005",
-     "kind": "parallel",
-     "translation": "snp2.4 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/my/pli/sutta/kn/snp/snp2.4.html"
     }
    ]
   },
@@ -123,12 +99,6 @@
      "kind": "parallel",
      "translation": "sn56.11 (translated from Pali)",
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/th/pli/sutta/sn/sn56/sn56.11.html"
-    },
-    {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/th/pli/sutta/an/an11/an11.15.html"
     },
     {
      "item": "bo-shared-010",
@@ -168,18 +138,6 @@
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/zh/pli/sutta/sn/sn56/ciou-guabo/sn56.11.html"
     },
     {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/zh/pli/sutta/an/an11/an11.15.html"
-    },
-    {
-     "item": "bo-shared-005",
-     "kind": "parallel",
-     "translation": "snp2.4 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/zh/pli/sutta/kn/snp/metta/snp2.4.html"
-    },
-    {
      "item": "bo-shared-010",
      "kind": "same work",
      "translation": "Bodhicaryavatara, Longlian 1951 and Rushi 1997",
@@ -203,18 +161,6 @@
      "kind": "parallel",
      "translation": "sn56.11 (translated from Pali)",
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/jpn/pli/sutta/sn/sn56/sn56.11.html"
-    },
-    {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/jpn/pli/sutta/an/an11/an11.15.html"
-    },
-    {
-     "item": "bo-shared-005",
-     "kind": "parallel",
-     "translation": "snp2.4 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/jpn/pli/sutta/kn/snp/vagga2/snp2.4.html"
     },
     {
      "item": "bo-shared-010",
@@ -271,18 +217,6 @@
      "kind": "parallel",
      "translation": "sn56.11 (translated from Pali)",
      "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/vi/pli/sutta/sn/sn56/sn56.11.html"
-    },
-    {
-     "item": "bo-shared-004",
-     "kind": "parallel",
-     "translation": "an11.15 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/vi/pli/sutta/an/an11/an11.15.html"
-    },
-    {
-     "item": "bo-shared-005",
-     "kind": "parallel",
-     "translation": "snp2.4 (translated from Pali)",
-     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/vi/pli/sutta/kn/snp/chau/snp2.4.html"
     },
     {
      "item": "bo-shared-010",

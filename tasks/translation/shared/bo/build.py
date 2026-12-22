@@ -12,7 +12,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 DRAFTS = HERE.parent.parent / "drafts"
-VERSION = "0.1.0"
+VERSION = "0.2.0"
 CHANNELS = {"text", "outside", "absent"}
 
 
@@ -30,6 +30,7 @@ def validate(passages, languages):
         units = [u["id"] for u in p["units"]]
         assert units and len(units) == len(set(units)), f"{p['id']}: missing or duplicate units"
         assert all(u["channel"] in CHANNELS and u["gloss"] for u in p["units"]), f"{p['id']}: bad unit"
+        assert p["english_reference"]["url"].startswith("https://"), f"{p['id']}: no English reference"
     for l in languages:
         for r in l["published"]:
             assert r["item"] in ids and r["kind"] in ("same work", "parallel"), f"{l['code']}: bad reference {r}"
@@ -53,7 +54,8 @@ def row(p, lang):
         "target": {"genre": p["genre"], "units": p["units"], "licensed_connectives": []},
         "metadata": {
             "subset": p["topic"], "source_language": "bo", "target_language": lang["code"], "edition": p["edition"],
-            "units_by": "AI draft (Claude)", "checked_by": None,
+            "units_by": "AI draft (Claude), compared with a published English translation",
+            "english_reference": p["english_reference"], "checked_by": None,
         },
     }
 
@@ -97,7 +99,7 @@ configs:
 
 **Source and license:** Derge Kangyur and Tengyur, e-texts by Esukhia, Public Domain. The exact revision and folio are in each item. Units: MIT.
 
-**References made by:** meaning units drafted by an AI (Claude) from the Tibetan. No Tibetan reader has checked them yet (`checked_by` is empty).
+**References made by:** meaning units drafted by an AI (Claude) from the Tibetan, then compared by the AI with a published English translation of each passage (`english_reference` in each item). No person has checked them yet (`checked_by` is empty). The English texts are linked, not copied, and keep their own licenses.
 
 ## Published translations to compare with
 
