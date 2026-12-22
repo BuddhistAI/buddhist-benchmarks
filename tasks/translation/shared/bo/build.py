@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the draft data sets bo-<language> from the shared Tibetan passages.
 
-python3 tasks/translation/shared/bo/build.py          # write data/bo-*/draft/
+python3 tasks/translation/shared/bo/build.py          # write drafts/bo-*/
 python3 tasks/translation/shared/bo/build.py --check  # fail if they are out of date or malformed
 
 Edit passages.json (source, units) or languages.json (languages, published translations), never the
@@ -11,7 +11,7 @@ import json, re, sys
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-DATA = HERE.parent.parent / "data"
+DRAFTS = HERE.parent.parent / "drafts"
 VERSION = "0.1.0"
 CHANNELS = {"text", "outside", "absent"}
 
@@ -114,7 +114,7 @@ def main():
     validate(passages, languages)
     stale = []
     for lang in languages:
-        d = DATA / f"bo-{lang['code']}" / "draft"
+        d = DRAFTS / f"bo-{lang['code']}"
         files = {
             d / "test.jsonl": "".join(json.dumps(row(p, lang), ensure_ascii=False) + "\n" for p in passages),
             d / "README.md": readme(lang, passages),
@@ -122,7 +122,7 @@ def main():
         for path, text in files.items():
             if "--check" in sys.argv:
                 if not path.exists() or path.read_text(encoding="utf-8") != text:
-                    stale.append(str(path.relative_to(DATA)))
+                    stale.append(str(path.relative_to(DRAFTS)))
             else:
                 path.parent.mkdir(parents=True, exist_ok=True)
                 path.write_text(text, encoding="utf-8")

@@ -1,6 +1,8 @@
 # Shared Tibetan passages, for translation into 17 languages
 
-One set of short Tibetan passages on the main Buddhist topics. `build.py` makes one draft data set per target language from it (`data/bo-<language>/draft/`).
+One set of short Tibetan passages on the main Buddhist topics. `build.py` makes one draft data set per target language from it (`drafts/bo-<language>/`).
+
+The sets stay in `drafts/`, not in `data/`, so that the public State of AI page does not count them as finished data.
 
 **Status: draft.** An AI (Claude) chose the passages and drafted the meaning units from the Tibetan. A person who reads classical Tibetan must check every item before the set becomes `v1` (rules: [AUTHORING.md](../../data/bo-fr/AUTHORING.md)). Nothing here goes on a leaderboard yet.
 

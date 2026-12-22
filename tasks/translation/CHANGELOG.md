@@ -2,7 +2,7 @@
 
 ## Drafts bo-* 0.1.0 (2026-12-22)
 
-- 17 draft data sets, Tibetan into 17 languages, built from the same 17 passages (`shared/bo/`). The AI-drafted meaning units wait for a Tibetan reader. The scorer has not changed.
+- 17 draft data sets, Tibetan into 17 languages, built from the same 17 passages (`shared/bo/`), in `drafts/`. The AI-drafted meaning units wait for a Tibetan reader. The scorer has not changed.
 
 ## Scorer 0.1.0, judge 0.1.0 (2026-11-18)
 
