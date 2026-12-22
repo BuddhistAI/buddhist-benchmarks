@@ -67,6 +67,20 @@ def load(path):
         return [json.loads(l) for l in f if l.strip()]
 
 
+def judge_item(client, model, item, text, **options):
+    """Judge one translation. Returns the API response and the parsed labels."""
+    ids = [u["id"] for u in item["target"]["units"]]
+    r = client.messages.create(
+        model=model, max_tokens=16000, system=SYSTEM,
+        messages=[{"role": "user", "content": prompt(item, text)}],
+        output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema(ids)}},
+        **options,
+    )
+    if r.stop_reason != "end_turn":
+        sys.exit(f"{item['id']}: the judge stopped with {r.stop_reason} ({r.stop_details}); stop and report it")
+    return r, json.loads(next(b.text for b in r.content if b.type == "text"))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
@@ -82,15 +96,7 @@ def main():
         for item in load(a.data):
             text = preds.get(item["id"], "")
             text = text.get("text", "") if isinstance(text, dict) else str(text)
-            ids = [u["id"] for u in item["target"]["units"]]
-            r = client.messages.create(
-                model=a.model, max_tokens=16000, system=SYSTEM,
-                messages=[{"role": "user", "content": prompt(item, text)}],
-                output_config={"effort": EFFORT, "format": {"type": "json_schema", "schema": schema(ids)}},
-            )
-            if r.stop_reason == "refusal":
-                sys.exit(f"{item['id']}: the judge refused ({r.stop_details}); stop and report it")
-            j = json.loads(next(b.text for b in r.content if b.type == "text"))
+            r, j = judge_item(client, a.model, item, text)
             usage["input_tokens"] += r.usage.input_tokens
             usage["output_tokens"] += r.usage.output_tokens
             out.write(json.dumps({"id": item["id"], "judge_version": JUDGE_VERSION, "model": a.model, **j,

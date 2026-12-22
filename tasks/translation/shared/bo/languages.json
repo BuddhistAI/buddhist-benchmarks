@@ -1,0 +1,293 @@
+{
+ "_comment": "Target languages and pointers to published translations. No translation text is copied here. kind \"same work\": the same Buddhist work, possibly translated from another language or edition. kind \"parallel\": a Pali text on the same content, not the same source. Every link was found in a catalog, article or repository; nobody has compared it with the Tibetan passage yet.",
+ "languages": [
+  {
+   "code": "bo",
+   "name": "Modern Tibetan",
+   "target": "modern Tibetan",
+   "published": []
+  },
+  {
+   "code": "dz",
+   "name": "Dzongkha",
+   "target": "Dzongkha",
+   "published": []
+  },
+  {
+   "code": "ne",
+   "name": "Nepali",
+   "target": "Nepali",
+   "published": [
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Rijal 2001",
+     "url": "https://www.wisdomlib.org/buddhism/book/bodhisattvacharyavatara/d/doc6419.html"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Rijal 2001",
+     "url": "https://www.wisdomlib.org/buddhism/book/bodhisattvacharyavatara/d/doc6419.html"
+    }
+   ]
+  },
+  {
+   "code": "new",
+   "name": "Newari",
+   "target": "Newari (Nepal Bhasa)",
+   "published": [
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Vajracharya 1986",
+     "url": "https://www.wisdomlib.org/buddhism/book/bodhisattvacharyavatara/d/doc6419.html"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Vajracharya 1986",
+     "url": "https://www.wisdomlib.org/buddhism/book/bodhisattvacharyavatara/d/doc6419.html"
+    }
+   ]
+  },
+  {
+   "code": "si",
+   "name": "Sinhala",
+   "target": "Sinhala",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/si/pli/sutta/sn/sn56/sn56.11.html"
+    },
+    {
+     "item": "bo-shared-008",
+     "kind": "same work",
+     "translation": "Heart and Diamond Sutras, Ven. Tenzin Lekdron",
+     "url": "https://fpmt.org/fpmt-community-news/bridging-traditions-the-sinhala-translation-of-mahayana-buddhist-texts-in-sri-lanka/"
+    },
+    {
+     "item": "bo-shared-009",
+     "kind": "same work",
+     "translation": "Heart and Diamond Sutras, Ven. Tenzin Lekdron",
+     "url": "https://fpmt.org/fpmt-community-news/bridging-traditions-the-sinhala-translation-of-mahayana-buddhist-texts-in-sri-lanka/"
+    }
+   ]
+  },
+  {
+   "code": "my",
+   "name": "Burmese",
+   "target": "Burmese",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/my/pli/sutta/sn/sn56/sn56.11.html"
+    }
+   ]
+  },
+  {
+   "code": "th",
+   "name": "Thai",
+   "target": "Thai",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/th/pli/sutta/sn/sn56/sn56.11.html"
+    },
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Chatsumarn Kabilsingh 2000",
+     "url": "https://www.car.chula.ac.th/display7.php?bib=1610391"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Chatsumarn Kabilsingh 2000",
+     "url": "https://www.car.chula.ac.th/display7.php?bib=1610391"
+    }
+   ]
+  },
+  {
+   "code": "lo",
+   "name": "Lao",
+   "target": "Lao",
+   "published": []
+  },
+  {
+   "code": "km",
+   "name": "Khmer",
+   "target": "Khmer",
+   "published": []
+  },
+  {
+   "code": "zh",
+   "name": "Chinese",
+   "target": "modern Chinese",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/zh/pli/sutta/sn/sn56/ciou-guabo/sn56.11.html"
+    },
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Longlian 1951 and Rushi 1997",
+     "url": "https://zh.wikipedia.org/wiki/%E5%85%A5%E8%8F%A9%E8%96%A9%E8%A1%8C%E8%AB%96"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Longlian 1951 and Rushi 1997",
+     "url": "https://zh.wikipedia.org/wiki/%E5%85%A5%E8%8F%A9%E8%96%A9%E8%A1%8C%E8%AB%96"
+    }
+   ]
+  },
+  {
+   "code": "ja",
+   "name": "Japanese",
+   "target": "modern Japanese",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/jpn/pli/sutta/sn/sn56/sn56.11.html"
+    },
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Kawaguchi Ekai 1921; Sonam Gyaltsen Gonta and Nishimura Kaoru 2002",
+     "url": "https://ja.wikipedia.org/wiki/%E5%85%A5%E8%8F%A9%E8%96%A9%E8%A1%8C%E8%AB%96"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Kawaguchi Ekai 1921; Sonam Gyaltsen Gonta and Nishimura Kaoru 2002",
+     "url": "https://ja.wikipedia.org/wiki/%E5%85%A5%E8%8F%A9%E8%96%A9%E8%A1%8C%E8%AB%96"
+    },
+    {
+     "item": "bo-shared-008",
+     "kind": "same work",
+     "translation": "Heart and Diamond Sutras, Nakamura Hajime and Kino Kazuyoshi",
+     "url": "https://www.iwanami.co.jp/book/b10160917.html"
+    },
+    {
+     "item": "bo-shared-009",
+     "kind": "same work",
+     "translation": "Heart and Diamond Sutras, Nakamura Hajime and Kino Kazuyoshi",
+     "url": "https://www.iwanami.co.jp/book/b10160917.html"
+    },
+    {
+     "item": "bo-shared-017",
+     "kind": "same work",
+     "translation": "Shorter Amitabha Sutra, Masaki Akira 2022",
+     "url": "https://ndlsearch.ndl.go.jp/en/books/R100000002-I032468318"
+    }
+   ]
+  },
+  {
+   "code": "ko",
+   "name": "Korean",
+   "target": "Korean",
+   "published": [
+    {
+     "item": "bo-shared-008",
+     "kind": "same work",
+     "translation": "Heart Sutra, Jogye Order standard text (short version)",
+     "url": "https://ko.wikipedia.org/wiki/%EB%B0%98%EC%95%BC%EC%8B%AC%EA%B2%BD"
+    }
+   ]
+  },
+  {
+   "code": "vi",
+   "name": "Vietnamese",
+   "target": "Vietnamese",
+   "published": [
+    {
+     "item": "bo-shared-001",
+     "kind": "parallel",
+     "translation": "sn56.11 (translated from Pali)",
+     "url": "https://github.com/suttacentral/sc-data/blob/c36ef7d039acb7ec7b17ad0c0293b5a7755817c5/html_text/vi/pli/sutta/sn/sn56/sn56.11.html"
+    },
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Thich Tri Sieu",
+     "url": "https://thuvienhoasen.org/images/file/DX96Wp1G0QgQAPQj/bo-tat-hanh-thich-tri-sieu-dich.pdf"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, Thich Tri Sieu",
+     "url": "https://thuvienhoasen.org/images/file/DX96Wp1G0QgQAPQj/bo-tat-hanh-thich-tri-sieu-dich.pdf"
+    },
+    {
+     "item": "bo-shared-009",
+     "kind": "same work",
+     "translation": "Diamond Sutra, Thich Tri Tinh (from Chinese)",
+     "url": "https://thegioiphatgiao.org/kinh/tang-kinh-bac-truyen/kinh-kim-cang-bat-nha-ba-la-mat-ht-thich-tri-tinh-dich.html"
+    }
+   ]
+  },
+  {
+   "code": "mn",
+   "name": "Mongolian",
+   "target": "Mongolian (Khalkha, Cyrillic)",
+   "published": [
+    {
+     "item": "bo-shared-010",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, 1998 edition",
+     "url": "https://journal.num.edu.mn/TranslationStudies/article/download/1100/1009/3618"
+    },
+    {
+     "item": "bo-shared-011",
+     "kind": "same work",
+     "translation": "Bodhicaryavatara, 1998 edition",
+     "url": "https://journal.num.edu.mn/TranslationStudies/article/download/1100/1009/3618"
+    }
+   ]
+  },
+  {
+   "code": "bua",
+   "name": "Buryat",
+   "target": "Buryat",
+   "published": [
+    {
+     "item": "bo-shared-009",
+     "kind": "same work",
+     "translation": "Diamond Sutra, Sotnikov 2000",
+     "url": "https://kigiran.elpub.ru/jour/article/view/2542?locale=ru_RU"
+    }
+   ]
+  },
+  {
+   "code": "xal",
+   "name": "Kalmyk",
+   "target": "Kalmyk",
+   "published": [
+    {
+     "item": "bo-shared-008",
+     "kind": "same work",
+     "translation": "Heart Sutra, Gennady Korneev 2012",
+     "url": "http://www.kalmykianews.ru/2012/v-blagoslovennoj-kalmykii-izdana-kniga-buddijskix-molitv-na-kalmyckom-yazyke/"
+    }
+   ]
+  },
+  {
+   "code": "tyv",
+   "name": "Tuvan",
+   "target": "Tuvan",
+   "published": []
+  }
+ ]
+}
