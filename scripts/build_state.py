@@ -134,7 +134,7 @@ def build(bench_path):
                 if v and v is not p:
                     line += f'; most efficient {bl.headline(v):.3f} on {models[v["model"]]["name"]}'
                 elif s['picks'].get('undecided'):
-                    line += '; most efficient to be decided'
+                    line += '; most efficient to be measured'
                 line += f' (benchmark {tid}/{l} {s["data_version"]}, last tested {s["last_tested"]}).'
                 w(line)
         w('')
