@@ -71,7 +71,7 @@ Every leaderboard shows what a skill costs to run, so people can weigh score aga
 Two picks are shown on every leaderboard, among shippable skills (not `reference` or `baseline`) on the latest data version:
 
 - **Best performance:** the highest headline score, whatever it costs.
-- **Most efficient:** the highest headline score among options that cost at most 20% as much as the best performance. While one of the two costs is an estimate (≈), it says "To be decided" and names no option.
+- **Most efficient:** the highest headline score among options that cost at most 20% as much as the best performance. While one of the two costs is an estimate (≈), it says "To be measured" and names no option.
 
 Costs marked ≈ are estimates: the first TOC runs did not log tokens, so toc-extraction-tibetan `scripts/estimate_usage.py` counted them from the exact prompts and the stored outputs. New results must log real token counts (`usage.estimated: false`).
 
